@@ -37,6 +37,7 @@ void printUsers(User* head);
 bool removeFront(User*& head);
 bool removeByUsername(User*& head, const string& username);
 void clearList(User*& head);
+size_t size(User* head);
 
 int main() {
   
@@ -51,6 +52,7 @@ int main() {
 
 
     printUsers(head);
+    cout << "Size: " << size(head) << "\n";
 
 
     cout << "Authenticating the user Tyzaya: ";
@@ -167,9 +169,12 @@ void clearList(User*& head) {
 
 // Returns number of nodes.
 size_t size(User* head) {
-    // TODO: implement
-    
-    return 0;
+    size_t count = 0;
+    while (head) {
+        count++;
+        head = head-> next;
+    }
+    return count;
 }
 
 // Prints usernames in order, separated by " -> " then " -> NULL".
