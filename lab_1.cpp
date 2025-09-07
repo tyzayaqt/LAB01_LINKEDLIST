@@ -36,6 +36,7 @@ bool authenticate(User* head, const string& username, const string& password);
 void printUsers(User* head);
 bool removeFront(User*& head);
 bool removeByUsername(User*& head, const string& username);
+void clearList(User*& head);
 
 int main() {
   
@@ -62,6 +63,10 @@ int main() {
 
     cout << "Removing the user by the name Sammy: ";
     removeByUsername(head, "Sammy");
+    printUsers(head);
+
+    cout << "Clearing the entire list...\n";
+    clearList(head);
     printUsers(head);
 
 
@@ -151,8 +156,13 @@ bool removeByUsername(User*& head, const string& username) {
 
 // Deletes ALL nodes and sets head=nullptr. 
 void clearList(User*& head) {
-    // TODO: implement
-    
+    User* current = head;
+    while(current) {
+        User* next = current-> next;
+        delete current;
+        current = next;
+    }
+    head = nullptr;
 }
 
 // Returns number of nodes.
