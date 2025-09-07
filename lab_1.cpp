@@ -34,6 +34,7 @@ bool insertUser(User*& head, const string& username, const string& password);
 User* findUser(User* head, const string& username);
 bool authenticate(User* head, const string& username, const string& password);
 void printUsers(User* head);
+bool removeFront(User*& head);
 
 int main() {
   
@@ -53,6 +54,10 @@ int main() {
     cout << "Authenticating the user Tyzaya: ";
     cout << (authenticate(head, "Tyzaya", "COMPSCI") ? "OK" : "FAILED.") << "\n";
     
+
+    cout << "Deleting the front user: ";
+    removeFront(head);
+    printUsers(head);
 
 
     return 0;
@@ -107,7 +112,7 @@ bool authenticate(User* head, const string& username, const string& password) {
 // Deletes the FIRST node (head) and updates head. No-op if list is empty.
 // Return true if a node was deleted, false otherwise.
 bool removeFront(User*& head) {
-    if (head != nullptr) {
+    if (head == nullptr) {
         return false;
     }
     User* temp = head;
