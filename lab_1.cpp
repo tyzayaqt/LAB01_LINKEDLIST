@@ -35,6 +35,7 @@ User* findUser(User* head, const string& username);
 bool authenticate(User* head, const string& username, const string& password);
 void printUsers(User* head);
 bool removeFront(User*& head);
+bool removeByUsername(User*& head, const string& username);
 
 int main() {
   
@@ -57,6 +58,10 @@ int main() {
 
     cout << "Deleting the front user: ";
     removeFront(head);
+    printUsers(head);
+
+    cout << "Removing the user by the name Sammy: ";
+    removeByUsername(head, "Sammy");
     printUsers(head);
 
 
@@ -114,18 +119,33 @@ bool authenticate(User* head, const string& username, const string& password) {
 bool removeFront(User*& head) {
     if (head == nullptr) {
         return false;
-    }
+    } 
     User* temp = head;
     head = head -> next;
     delete temp;
     return true;
-}
-
+    }
 // Deletes the node with matching username (first match only).
 // Return true if a node was found & deleted; false if not found.
 bool removeByUsername(User*& head, const string& username) {
-    // TODO: implement
-    
+    if(head == nullptr){
+        return false;
+    }
+    if(head -> username == username) {
+        delete head;
+        head = head -> next;
+        return true;
+    }
+    User* current = head;
+    while (current -> next) {
+        if (current->next->username == username) {
+            User* temp = current->next;
+            current->next = current->next->next;
+        delete temp;
+        return true;
+        }
+        current = current->next;
+    }
     return false;
 }
 
