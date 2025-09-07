@@ -68,14 +68,18 @@ bool insertUser(User*& head, const string& username, const string& password) {
 
 // Returns pointer to the node with matching username; otherwise nullptr.
 User* findUser(User* head, const string& username) {
-    // TODO: implement
-    
+    User* current = head;
+    while (current) {
+        if(current -> username == username)
+        return current;
+        current = current->next;
+    }
     return nullptr;
 }
 
 // Returns true if (username, password) matches an existing node; false otherwise.
 bool authenticate(User* head, const string& username, const string& password) {
-    // TODO: implement
+    
    
     return false;
 }
