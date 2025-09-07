@@ -12,6 +12,7 @@
 
 // ADD HEADER FILES HERE
 #include <iostream>
+#include <string>
 using namespace std;
 
 // -----------------------------
@@ -29,6 +30,9 @@ struct User {
     }
 };
 
+bool insertUser(User*& head, const string& username, const string& password);
+User* findUser(User* head, const string& username);
+bool authenticate(User* head, const string& username, const string& password);
 
 int main() {
   
@@ -37,7 +41,11 @@ int main() {
 
     insertUser(head, "Tyzaya", "COMPSCI");
     insertUser(head, "Kuromi", "ABC123");
-    
+
+
+    cout << "Authenticating the user Tyzaya: ";
+    cout << (authenticate(head, "Tyzaya", "COMPSCI") ? "OK" : "FAILED.") << "\n";
+
     return 0;
 }
 
@@ -79,14 +87,9 @@ User* findUser(User* head, const string& username) {
 
 // Returns true if (username, password) matches an existing node; false otherwise.
 bool authenticate(User* head, const string& username, const string& password) {
-    User* current = head;
-    while(current != nullptr) {
-        if(current -> username && current ->password == password){
-            return true;
-        }
-        current = current -> next;
-    }
-    return false;
+    User* usr = findUser(head, username);
+    if (usr && usr -> password == password);
+    return true;
 }
 
 // Deletes the FIRST node (head) and updates head. No-op if list is empty.
