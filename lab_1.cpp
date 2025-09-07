@@ -82,6 +82,8 @@ int main() {
 // Inserts a new (username, password) at the END of the list.
 // If username already exists, do NOT insert a duplicate; return false.
 // Otherwise insert and return true.
+
+// Runtime: Big O(n) - May have to go through the entire list.
 bool insertUser(User*& head, const string& username, const string& password) {
     if (head == nullptr){
         head = new User(username, password);
@@ -101,6 +103,8 @@ bool insertUser(User*& head, const string& username, const string& password) {
 }
 
 // Returns pointer to the node with matching username; otherwise nullptr.
+
+// Runtime: Big O(n)
 User* findUser(User* head, const string& username) {
     User* current = head;
     while (current) {
@@ -112,6 +116,8 @@ User* findUser(User* head, const string& username) {
 }
 
 // Returns true if (username, password) matches an existing node; false otherwise.
+
+// Runtime: Big O(n) - Because I made this function use recursion!
 bool authenticate(User* head, const string& username, const string& password) {
     User* usr = findUser(head, username);
     if (usr && usr -> password == password){
@@ -123,6 +129,8 @@ bool authenticate(User* head, const string& username, const string& password) {
 
 // Deletes the FIRST node (head) and updates head. No-op if list is empty.
 // Return true if a node was deleted, false otherwise.
+
+// Runtime: Big O(1) - It just updates the head pointer.
 bool removeFront(User*& head) {
     if (head == nullptr) {
         return false;
@@ -134,6 +142,8 @@ bool removeFront(User*& head) {
     }
 // Deletes the node with matching username (first match only).
 // Return true if a node was found & deleted; false if not found.
+
+// Runtime: Big O(n)
 bool removeByUsername(User*& head, const string& username) {
     if(head == nullptr){
         return false;
@@ -156,7 +166,9 @@ bool removeByUsername(User*& head, const string& username) {
     return false;
 }
 
-// Deletes ALL nodes and sets head=nullptr. 
+// Deletes ALL nodes and sets head=nullptr.
+
+// Runtime: Big O(n) - it deletes every node so it must traverse the entire list.
 void clearList(User*& head) {
     User* current = head;
     while(current) {
@@ -168,6 +180,8 @@ void clearList(User*& head) {
 }
 
 // Returns number of nodes.
+
+// Runtime: Big O(n) - Counts every node in the list.
 size_t size(User* head) {
     size_t count = 0;
     while (head) {
@@ -179,6 +193,8 @@ size_t size(User* head) {
 
 // Prints usernames in order, separated by " -> " then " -> NULL".
 // Example: alice -> bob -> charlie -> NULL
+
+//Runtime: Big O(n) - traverses the entire list once.
 void printUsers(User* head) {
     User* current = head;
     while(current) {
