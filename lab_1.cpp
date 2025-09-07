@@ -33,6 +33,7 @@ struct User {
 bool insertUser(User*& head, const string& username, const string& password);
 User* findUser(User* head, const string& username);
 bool authenticate(User* head, const string& username, const string& password);
+void printUsers(User* head);
 
 int main() {
   
@@ -41,10 +42,18 @@ int main() {
 
     insertUser(head, "Tyzaya", "COMPSCI");
     insertUser(head, "Kuromi", "ABC123");
+    insertUser(head, "Sammy", "CAT123");
+    insertUser(head, "Chris", "BROWN101");
+    insertUser(head, "Orlando", "LOL123");
+
+
+    printUsers(head);
 
 
     cout << "Authenticating the user Tyzaya: ";
     cout << (authenticate(head, "Tyzaya", "COMPSCI") ? "OK" : "FAILED.") << "\n";
+    
+
 
     return 0;
 }
@@ -88,16 +97,23 @@ User* findUser(User* head, const string& username) {
 // Returns true if (username, password) matches an existing node; false otherwise.
 bool authenticate(User* head, const string& username, const string& password) {
     User* usr = findUser(head, username);
-    if (usr && usr -> password == password);
+    if (usr && usr -> password == password){
     return true;
+} else {
+    return false;
+   }
 }
 
 // Deletes the FIRST node (head) and updates head. No-op if list is empty.
 // Return true if a node was deleted, false otherwise.
 bool removeFront(User*& head) {
-    // TODO: implement
-    
-    return false;
+    if (head != nullptr) {
+        return false;
+    }
+    User* temp = head;
+    head = head -> next;
+    delete temp;
+    return true;
 }
 
 // Deletes the node with matching username (first match only).
@@ -124,6 +140,10 @@ size_t size(User* head) {
 // Prints usernames in order, separated by " -> " then " -> NULL".
 // Example: alice -> bob -> charlie -> NULL
 void printUsers(User* head) {
-    // TODO: implement
-    
+    User* current = head;
+    while(current) {
+        cout << current -> username << "->";
+        current = current -> next;
+    }
+    cout << "NULL\n";
 }
